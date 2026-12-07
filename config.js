@@ -8,6 +8,7 @@ window.SITE_CONFIG = {
   workHours: "Ежедневно, 09:00–21:00",
   mapLink: "https://2gis.ru/nizhniy_novgorod/search/ул.%20Минина%2018",
   bookingUrl: "",
+  telegramWebhookUrl: "https://script.google.com/macros/s/AKfycbypXog-IckD4le7oUKX6Xe9XVdCy3iK-zV_LMw0H8NBbPUZ8U83Hj_mMBnXLcxVt60/exec",
   accentColor: "#5E6F64",
 
   hero: {

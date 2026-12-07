@@ -171,6 +171,9 @@
           <select id="client-service" name="service" class="focus-ring h-12 w-full rounded-lg border border-[#EAE5DD] bg-white px-4 text-sm text-[#66635E]">
             <option value="">Помогите подобрать</option>
           </select>
+          <label for="client-comment" class="mb-2 mt-4 block text-sm font-medium">Комментарий</label>
+          <textarea id="client-comment" name="comment" rows="3" placeholder="Ваш вопрос или пожелания" class="focus-ring w-full rounded-lg border border-[#EAE5DD] bg-white px-4 py-3 text-sm placeholder:text-[#9A968F]"></textarea>
+          <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[10000px] h-px w-px opacity-0" />
           <button type="submit" class="mt-4 min-h-[52px] w-full rounded-full px-6 text-sm font-semibold text-white accent-bg transition hover:opacity-90">Отправить заявку</button>
           <p id="form-message" class="mt-3 hidden rounded-lg bg-[#F1F4F0] p-3 text-sm leading-5 accent-text" role="status" aria-live="polite"></p>
           <p class="mt-3 text-center text-[11px] leading-5 text-[#77736D]">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
@@ -367,29 +370,37 @@
       (Array.isArray(config.specialists) ? config.specialists : []).forEach((specialist) => {
         const card = document.createElement("article");
         card.className = "soft-card overflow-hidden rounded-2xl";
-        const portrait = document.createElement("div");
-        portrait.className = "grid aspect-[1.15] place-items-center bg-[#E8E3DA]";
         const photo = text(specialist.photo).trim();
+        let portrait = null;
         if (photo) {
           const image = document.createElement("img");
-          image.src = safeUrl(photo, "");
-          image.alt = text(specialist.name);
-          image.className = "h-full w-full object-cover";
-          image.loading = "lazy";
-          if (image.src) portrait.append(image);
-        }
-        if (!portrait.childElementCount) {
-          const placeholder = document.createElement("span");
-          placeholder.className = "serif text-6xl text-[#8A8B7B]";
-          placeholder.textContent = initials(specialist.name);
-          placeholder.setAttribute("aria-label", "Фото специалиста не указано");
-          portrait.append(placeholder);
+          const photoUrl = safeUrl(photo, "");
+          if (photoUrl) {
+            portrait = document.createElement("div");
+            portrait.className = "grid aspect-[1.15] place-items-center bg-[#E8E3DA]";
+            image.src = photoUrl;
+            image.alt = text(specialist.name);
+            image.className = "h-full w-full object-cover";
+            image.loading = "lazy";
+            portrait.append(image);
+          }
         }
         const details = document.createElement("div");
         details.className = "p-5";
+        const heading = document.createElement("div");
+        heading.className = "flex items-center gap-3";
+        if (!portrait) {
+          const placeholder = document.createElement("span");
+          placeholder.className = "serif grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#E8E3DA] text-lg text-[#8A8B7B]";
+          placeholder.textContent = initials(specialist.name);
+          placeholder.setAttribute("role", "img");
+          placeholder.setAttribute("aria-label", "Фото специалиста не указано");
+          heading.append(placeholder);
+        }
         const name = document.createElement("h3");
         name.className = "text-2xl font-medium";
         name.textContent = text(specialist.name);
+        heading.append(name);
         const title = document.createElement("p");
         title.className = "mt-1 text-sm font-medium accent-text";
         title.textContent = text(specialist.title);
@@ -399,8 +410,9 @@
         const specialty = document.createElement("p");
         specialty.className = "mt-2 text-sm leading-6 text-[#66635E]";
         specialty.textContent = text(specialist.specialty);
-        details.append(name, title, experience, specialty);
-        card.append(portrait, details);
+        details.append(heading, title, experience, specialty);
+        if (portrait) card.append(portrait);
+        card.append(details);
         specialistList.append(card);
       });
 
@@ -430,12 +442,46 @@
 
       const form = document.getElementById("booking-form");
       const formMessage = document.getElementById("form-message");
-      form.addEventListener("submit", (event) => {
+      const submitButton = form.querySelector('button[type="submit"]');
+      const submitButtonText = submitButton.textContent;
+      form.addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (submitButton.disabled) return;
         if (!form.reportValidity()) return;
-        formMessage.textContent = "Спасибо! Это демо-форма: заявка не отправлена. Позвоните нам, чтобы подтвердить запись: " + text(config.phone) + ".";
-        formMessage.classList.remove("hidden");
-        form.reset();
+        const formData = new FormData(form);
+        const website = text(formData.get("website")).trim();
+        if (website) return;
+        const payload = {
+          name: text(formData.get("name")).trim(),
+          phone: text(formData.get("phone")).trim(),
+          service: text(formData.get("service")).trim(),
+          comment: text(formData.get("comment")).trim(),
+          website
+        };
+        formMessage.classList.add("hidden");
+        formMessage.textContent = "";
+        submitButton.disabled = true;
+        submitButton.textContent = "Отправляем...";
+        try {
+          const webhookUrl = safeUrl(config.telegramWebhookUrl, "");
+          if (!webhookUrl) throw new Error("Не задан корректный адрес вебхука.");
+          const response = await fetch(webhookUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error("Сервер отклонил заявку: HTTP " + response.status);
+          formMessage.textContent = "Спасибо! Ваша заявка отправлена. Мы скоро свяжемся с вами.";
+          formMessage.classList.remove("hidden");
+          form.reset();
+        } catch (error) {
+          console.error("Не удалось отправить заявку.", error);
+          formMessage.textContent = "Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам: " + text(config.phone) + ".";
+          formMessage.classList.remove("hidden");
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = submitButtonText;
+        }
       });
 
       const menuToggle = document.getElementById("menu-toggle");
