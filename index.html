@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF8F5">
+  <title>Эстетика — косметология в Нижнем Новгороде</title>
+  <meta name="description" content="Студия косметологии «Эстетика» в Нижнем Новгороде. Деликатный уход, опытные специалисты и индивидуальный план процедур. Запишитесь на консультацию.">
+  <meta property="og:title" content="Эстетика — косметология в Нижнем Новгороде">
+  <meta property="og:description" content="Косметология с заботой о вашей естественной красоте. Опытные специалисты, деликатный подход и индивидуальный план ухода.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --paper: #FAF8F5;
+      --card: #FFFFFF;
+      --line: #EAE5DD;
+      --ink: #1F1F1F;
+      --muted: #66635E;
+      --accent: #5E6F64;
+      --accent-dark: #46564B;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Manrope", sans-serif;
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body { background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    h1, h2, h3, .serif { font-family: var(--serif); }
+    .accent-bg { background: var(--accent); }
+    .accent-text { color: var(--accent); }
+    .accent-border { border-color: var(--accent); }
+    .accent-bg:hover { background: var(--accent-dark); }
+    .soft-card { background: var(--card); border: 1px solid var(--line); }
+    .focus-ring:focus { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .hero-art {
+      background:
+        radial-gradient(ellipse at 68% 32%, rgba(255,255,255,.92) 0 12%, transparent 12.5%),
+        radial-gradient(ellipse at 64% 38%, #d8cfc0 0 20%, transparent 20.5%),
+        radial-gradient(ellipse at 55% 60%, #c3b9a9 0 29%, transparent 29.5%),
+        linear-gradient(140deg, #eee8dd, #d6cec1 58%, #b8b2a5);
+    }
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      inset: 9% 8% 8% 32%;
+      border: 1px solid rgba(255,255,255,.6);
+      border-radius: 48% 48% 6px 6px;
+      transform: rotate(5deg);
+    }
+    .menu-open { overflow: hidden; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky top-0 z-50 border-b border-[#EAE5DD] bg-[#FAF8F5]/95 backdrop-blur">
+    <div class="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
+      <a href="#top" class="focus-ring flex min-w-0 items-center gap-3 rounded-sm" aria-label="На главную">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#EAE5DD] serif text-2xl accent-text" data-brand-mark>Э</span>
+        <span>
+          <span class="block text-[15px] font-semibold tracking-[.12em]" data-brand>Эстетика</span>
+          <span class="hidden text-[10px] tracking-[.16em] text-[#66635E] sm:block">СТУДИЯ КОСМЕТОЛОГИИ</span>
+        </span>
+      </a>
+
+      <nav id="main-nav" class="absolute left-0 right-0 top-[75px] hidden border-b border-[#EAE5DD] bg-[#FAF8F5] px-5 py-5 md:static md:flex md:items-center md:gap-7 md:border-0 md:bg-transparent md:p-0" aria-label="Основная навигация">
+        <a class="nav-link py-2 text-sm text-[#66635E] hover:text-[#1F1F1F]" href="#services">Услуги</a>
+        <a class="nav-link py-2 text-sm text-[#66635E] hover:text-[#1F1F1F]" href="#specialists">Специалисты</a>
+        <a class="nav-link py-2 text-sm text-[#66635E] hover:text-[#1F1F1F]" href="#reviews">Отзывы</a>
+        <a class="nav-link py-2 text-sm text-[#66635E] hover:text-[#1F1F1F]" href="#contacts">Контакты</a>
+        <a class="mt-3 block py-2 text-sm font-medium md:hidden" data-phone-link data-phone></a>
+        <a class="mt-2 inline-flex min-h-11 items-center justify-center rounded-full px-6 text-sm font-semibold text-white accent-bg hover:opacity-95 md:hidden" data-booking href="#booking">Записаться</a>
+      </nav>
+
+      <div class="hidden items-center gap-5 md:flex">
+        <a class="focus-ring rounded-sm text-sm font-medium" data-phone-link data-phone></a>
+        <a class="inline-flex min-h-11 items-center justify-center rounded-full px-6 text-sm font-semibold text-white accent-bg transition hover:opacity-90" data-booking href="#booking">Записаться</a>
+      </div>
+      <button id="menu-toggle" class="focus-ring grid h-11 w-11 place-items-center rounded-full border border-[#EAE5DD] md:hidden" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <svg id="menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:pb-28 lg:pt-20">
+      <div class="max-w-2xl">
+        <p class="mb-5 text-xs font-semibold uppercase tracking-[.2em] accent-text" data-tagline>Косметология с заботой о вашей естественной красоте</p>
+        <h1 class="max-w-xl text-[46px] font-medium leading-[.98] sm:text-6xl lg:text-[72px]" data-hero-title>Красота, в которой вы — это вы</h1>
+        <p class="mt-6 max-w-lg text-base leading-7 text-[#66635E] sm:text-lg sm:leading-8" data-hero-subtitle>Деликатная косметология и внимательный подход. Помогаем коже выглядеть здоровой и сияющей — без лишнего и с заботой о вашем комфорте.</p>
+        <p class="mt-4 text-sm text-[#66635E]">Студия косметологии <span data-brand>Эстетика</span> · <span data-city>Нижний Новгород</span></p>
+        <ul class="mt-7 grid gap-3 text-sm text-[#44423E] sm:grid-cols-3 sm:gap-4" id="trust-facts">
+          <li class="flex items-center gap-2"><span class="text-lg accent-text">✳</span> Медицинская лицензия</li>
+          <li class="flex items-center gap-2"><span class="text-lg accent-text">✳</span> Сертифицированные препараты</li>
+          <li class="flex items-center gap-2"><span class="text-lg accent-text">✳</span> Врачи с опытом от 5 лет</li>
+        </ul>
+        <div class="mt-9 flex flex-col gap-3 min-[420px]:flex-row">
+          <a data-booking href="#booking" class="inline-flex min-h-[52px] items-center justify-center rounded-full px-7 text-sm font-semibold text-white accent-bg transition hover:opacity-90">Записаться на консультацию</a>
+          <a href="#services" class="inline-flex min-h-[52px] items-center justify-center rounded-full border border-[#D8D1C7] px-7 text-sm font-semibold transition hover:bg-white">Смотреть прайс</a>
+        </div>
+        <p class="mt-5 text-xs text-[#77736D]">Первичная консультация — <span data-consult-price>1 500 ₽</span></p>
+      </div>
+      <div class="relative mx-auto w-full max-w-[550px]">
+        <div class="hero-art relative aspect-[.92] overflow-hidden rounded-t-[48%] rounded-b-[10px] border border-[#EAE5DD] shadow-[0_24px_70px_rgba(70,62,49,.09)] sm:aspect-[1.05]">
+          <div class="absolute inset-x-7 bottom-7 z-10 rounded-2xl border border-white/60 bg-white/80 p-5 backdrop-blur sm:inset-x-9 sm:bottom-9 sm:p-6">
+            <p class="serif text-2xl sm:text-3xl">Естественно. Бережно. Для вас.</p>
+            <p class="mt-1 text-xs tracking-wide text-[#66635E]">ПРОФЕССИОНАЛЬНАЯ КОСМЕТОЛОГИЯ</p>
+          </div>
+          <span class="absolute left-[12%] top-[17%] z-10 h-24 w-24 rounded-full border border-white/60 sm:h-32 sm:w-32"></span>
+        </div>
+        <div class="absolute -left-2 top-[18%] rounded-full border border-[#EAE5DD] bg-[#FAF8F5] px-4 py-2 text-xs text-[#66635E] shadow-sm sm:-left-5 sm:px-5 sm:py-3">Осознанный уход</div>
+      </div>
+    </section>
+
+    <section id="services" class="border-y border-[#EAE5DD] bg-white/50 py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[.2em] accent-text">Прайс</p>
+            <h2 class="mt-2 text-4xl font-medium sm:text-5xl">Уход, который подходит вам</h2>
+          </div>
+          <p class="max-w-md text-sm leading-6 text-[#66635E]">Подберём процедуру после консультации и бережной диагностики кожи. Стоимость указана в рублях.</p>
+        </div>
+        <div id="service-tabs" class="mt-8 flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Категории услуг"></div>
+        <div id="service-list" class="mt-3 grid gap-3" aria-live="polite"></div>
+        <p class="mt-5 text-xs leading-5 text-[#77736D]">Окончательный план и стоимость определяет специалист после консультации. Имеются противопоказания.</p>
+      </div>
+    </section>
+
+    <section id="specialists" class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+      <div class="max-w-xl">
+        <p class="text-xs font-semibold uppercase tracking-[.2em] accent-text">Знакомьтесь</p>
+        <h2 class="mt-2 text-4xl font-medium sm:text-5xl">В надёжных руках</h2>
+        <p class="mt-4 text-sm leading-6 text-[#66635E]">Наши специалисты внимательно относятся к вашим пожеланиям и всегда объясняют каждый этап ухода.</p>
+      </div>
+      <div id="specialist-list" class="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <section id="reviews" class="border-y border-[#EAE5DD] bg-[#F4F1EB] py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[.2em] accent-text">Ваши впечатления</p>
+            <h2 class="mt-2 text-4xl font-medium sm:text-5xl">Тёплые слова</h2>
+          </div>
+          <a data-reviews-link href="https://2gis.ru/nizhniy_novgorod" target="_blank" rel="noopener noreferrer" class="focus-ring inline-flex min-h-11 items-center justify-center self-start rounded-full border border-[#D8D1C7] px-5 text-sm font-semibold hover:bg-white sm:self-auto">Все отзывы на 2ГИС <span class="ml-2" aria-hidden="true">↗</span></a>
+        </div>
+        <div id="review-list" class="mt-8 grid gap-4 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <section id="booking" class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+      <div class="mx-auto max-w-[520px]">
+        <div class="text-center">
+          <p class="text-xs font-semibold uppercase tracking-[.2em] accent-text">Первый шаг</p>
+          <h2 class="mt-2 text-4xl font-medium sm:text-5xl">Запишитесь на консультацию</h2>
+          <p class="mx-auto mt-4 max-w-md text-sm leading-6 text-[#66635E]">Оставьте контакты — мы поможем выбрать удобное время и ответим на вопросы.</p>
+        </div>
+        <form id="booking-form" class="soft-card mt-7 rounded-2xl p-5 sm:p-7" novalidate>
+          <label for="client-name" class="mb-2 block text-sm font-medium">Ваше имя</label>
+          <input id="client-name" name="name" autocomplete="name" required minlength="2" placeholder="Например, Анна" class="focus-ring mb-4 h-12 w-full rounded-lg border border-[#EAE5DD] bg-white px-4 text-sm placeholder:text-[#9A968F]">
+
+          <label for="client-phone" class="mb-2 block text-sm font-medium">Телефон</label>
+          <input id="client-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__" class="focus-ring mb-4 h-12 w-full rounded-lg border border-[#EAE5DD] bg-white px-4 text-sm placeholder:text-[#9A968F]">
+
+          <label for="client-service" class="mb-2 block text-sm font-medium">Какая услуга вас интересует?</label>
+          <select id="client-service" name="service" class="focus-ring h-12 w-full rounded-lg border border-[#EAE5DD] bg-white px-4 text-sm text-[#66635E]">
+            <option value="">Помогите подобрать</option>
+          </select>
+          <button type="submit" class="mt-4 min-h-[52px] w-full rounded-full px-6 text-sm font-semibold text-white accent-bg transition hover:opacity-90">Отправить заявку</button>
+          <p id="form-message" class="mt-3 hidden rounded-lg bg-[#F1F4F0] p-3 text-sm leading-5 accent-text" role="status" aria-live="polite"></p>
+          <p class="mt-3 text-center text-[11px] leading-5 text-[#77736D]">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="contacts" class="border-t border-[#EAE5DD] bg-white/60 py-16 sm:py-20">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:items-center">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[.2em] accent-text">Ждём вас</p>
+          <h2 class="mt-2 text-4xl font-medium sm:text-5xl">Контакты</h2>
+          <p class="mt-4 max-w-md text-sm leading-6 text-[#66635E]">Будем рады видеть вас в студии. Позвоните, чтобы уточнить свободное время.</p>
+        </div>
+        <div class="soft-card rounded-2xl p-6 sm:p-8">
+          <div class="grid gap-6 sm:grid-cols-2">
+            <div>
+              <p class="text-xs uppercase tracking-[.14em] text-[#77736D]">Адрес</p>
+              <p class="mt-2 text-sm font-medium leading-6" data-address>Нижний Новгород, ул. Минина, 18</p>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-[.14em] text-[#77736D]">График работы</p>
+              <p class="mt-2 text-sm font-medium leading-6" data-hours>Ежедневно, 09:00–21:00</p>
+            </div>
+            <div class="sm:col-span-2">
+              <p class="text-xs uppercase tracking-[.14em] text-[#77736D]">Телефон</p>
+              <a class="mt-2 inline-block text-sm font-semibold accent-text" data-phone-link data-phone></a>
+            </div>
+          </div>
+          <a data-map-link href="https://2gis.ru/nizhniy_novgorod" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex min-h-12 items-center justify-center rounded-full border border-[#D8D1C7] px-6 text-sm font-semibold transition hover:bg-[#FAF8F5]">Построить маршрут <span class="ml-2" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#EAE5DD] px-5 py-8 sm:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="text-sm font-semibold" data-brand>Эстетика</p>
+        <p class="mt-1 text-xs text-[#77736D]"><span data-city>Нижний Новгород</span> · <span data-license>Л041-01164-52/00345678</span></p>
+        <p class="mt-3 max-w-2xl text-xs leading-5 text-[#77736D]" data-legal>Имеются противопоказания. Необходима консультация специалиста.</p>
+      </div>
+      <p class="rounded-full border border-[#EAE5DD] bg-white px-4 py-3 text-center text-xs leading-5 text-[#66635E]">Демо-концепт сайта. Адаптируем под вашу студию за 48 часов</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const config = window.SITE_CONFIG;
+      if (!config || typeof config !== "object") {
+        console.error("Не удалось загрузить настройки сайта из config.js.");
+        return;
+      }
+
+      const text = (value) => String(value == null ? "" : value);
+      const setText = (selector, value) => {
+        document.querySelectorAll(selector).forEach((element) => {
+          element.textContent = text(value);
+        });
+      };
+      const safeUrl = (value, fallback) => {
+        try {
+          const url = new URL(value, window.location.href);
+          return ["http:", "https:", "tel:", "mailto:"].includes(url.protocol) ? url.href : fallback;
+        } catch (_error) {
+          return fallback;
+        }
+      };
+      const formatPrice = (price) => new Intl.NumberFormat("ru-RU").format(price) + " ₽";
+      const initials = (name) => text(name).trim().split(/\s+/).slice(0, 2).map((part) => part.charAt(0)).join("").toUpperCase() || "Э";
+      const categories = Array.isArray(config.serviceCategories) ? config.serviceCategories : [];
+      const allServices = categories.flatMap((category) => Array.isArray(category.services) ? category.services : []);
+      const bookingUrl = text(config.bookingUrl).trim();
+
+      document.documentElement.style.setProperty("--accent", text(config.accentColor || "#5E6F64"));
+      setText("[data-brand]", config.brandName);
+      setText("[data-brand-mark]", initials(config.brandName));
+      setText("[data-city]", config.city);
+      setText("[data-tagline]", config.tagline);
+      setText("[data-hero-title]", config.hero && config.hero.title);
+      setText("[data-hero-subtitle]", config.hero && config.hero.subtitle);
+      setText("[data-address]", config.address);
+      setText("[data-hours]", config.workHours);
+      setText("[data-license]", config.legal && config.legal.licenseNumber);
+      setText("[data-legal]", config.legal && config.legal.contraindications);
+      document.querySelectorAll("[data-phone-link]").forEach((link) => {
+        link.textContent = text(config.phone);
+        link.href = "tel:" + text(config.phoneLink || config.phone).replace(/[^\d+]/g, "");
+      });
+
+      const title = text(config.brandName) + " — студия косметологии · " + text(config.city);
+      const description = text(config.tagline) + ". Студия «" + text(config.brandName) + "» — " + text(config.city) + ". Опытные специалисты и индивидуальный подход.";
+      document.title = title;
+      document.querySelector('meta[name="description"]').content = description;
+      document.querySelector('meta[property="og:title"]').content = title;
+      document.querySelector('meta[property="og:description"]').content = description;
+
+      document.querySelectorAll("[data-booking]").forEach((link) => {
+        if (bookingUrl) {
+          link.href = safeUrl(bookingUrl, "#booking");
+          if (/^https?:/i.test(bookingUrl)) {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+          }
+        } else {
+          link.href = "#booking";
+        }
+      });
+      const mapLink = document.querySelector("[data-map-link]");
+      mapLink.href = safeUrl(config.mapLink, "https://2gis.ru/");
+      const reviewsLink = document.querySelector("[data-reviews-link]");
+      reviewsLink.href = safeUrl(config.reviewsLink, "https://2gis.ru/");
+
+      const facts = document.getElementById("trust-facts");
+      if (config.hero && Array.isArray(config.hero.trustFacts)) {
+        facts.replaceChildren();
+        config.hero.trustFacts.slice(0, 3).forEach((fact) => {
+          const item = document.createElement("li");
+          item.className = "flex items-center gap-2";
+          const mark = document.createElement("span");
+          mark.className = "text-lg accent-text";
+          mark.setAttribute("aria-hidden", "true");
+          mark.textContent = "✳";
+          item.append(mark, document.createTextNode(" " + text(fact)));
+          facts.append(item);
+        });
+      }
+
+      const tabs = document.getElementById("service-tabs");
+      const serviceList = document.getElementById("service-list");
+      const serviceSelect = document.getElementById("client-service");
+      let activeCategory = 0;
+      const chooseService = (name) => {
+        serviceSelect.value = name;
+        document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+        window.setTimeout(() => document.getElementById("client-name").focus({ preventScroll: true }), 450);
+      };
+      const renderServices = () => {
+        tabs.replaceChildren();
+        serviceList.replaceChildren();
+        categories.forEach((category, index) => {
+          const tab = document.createElement("button");
+          tab.type = "button";
+          tab.id = "service-tab-" + index;
+          tab.setAttribute("role", "tab");
+          tab.setAttribute("aria-selected", String(index === activeCategory));
+          tab.setAttribute("aria-controls", "service-list");
+          tab.className = "focus-ring shrink-0 rounded-full border px-5 py-3 text-sm font-medium transition " + (index === activeCategory ? "border-transparent text-white accent-bg" : "border-[#EAE5DD] bg-white text-[#66635E] hover:border-[#C8C0B5]");
+          tab.textContent = text(category.name);
+          tab.addEventListener("click", () => {
+            activeCategory = index;
+            renderServices();
+          });
+          tabs.append(tab);
+        });
+        const category = categories[activeCategory];
+        if (!category || !Array.isArray(category.services)) return;
+        category.services.forEach((service) => {
+          const row = document.createElement("article");
+          row.className = "soft-card grid gap-3 rounded-xl p-4 sm:grid-cols-[1fr_auto_auto] sm:items-center sm:gap-6 sm:px-6";
+          const details = document.createElement("div");
+          const name = document.createElement("h3");
+          name.className = "text-xl font-medium leading-tight sm:text-2xl";
+          name.textContent = text(service.name);
+          const duration = document.createElement("p");
+          duration.className = "mt-1 text-xs text-[#77736D]";
+          duration.textContent = text(service.duration);
+          details.append(name, duration);
+          const price = document.createElement("p");
+          price.className = "text-sm font-semibold sm:text-right";
+          price.textContent = formatPrice(service.price);
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "focus-ring min-h-10 rounded-full border border-[#D8D1C7] px-5 text-xs font-semibold transition hover:border-[var(--accent)] hover:bg-[#FAF8F5]";
+          button.textContent = "Записаться";
+          button.addEventListener("click", () => chooseService(service.name));
+          row.append(details, price, button);
+          serviceList.append(row);
+        });
+      };
+      renderServices();
+      allServices.forEach((service) => {
+        const option = document.createElement("option");
+        option.value = text(service.name);
+        option.textContent = text(service.name);
+        serviceSelect.append(option);
+      });
+      const consultation = allServices.find((service) => /консультац/i.test(text(service.name)));
+      if (consultation) setText("[data-consult-price]", formatPrice(consultation.price));
+
+      const specialistList = document.getElementById("specialist-list");
+      (Array.isArray(config.specialists) ? config.specialists : []).forEach((specialist) => {
+        const card = document.createElement("article");
+        card.className = "soft-card overflow-hidden rounded-2xl";
+        const portrait = document.createElement("div");
+        portrait.className = "grid aspect-[1.15] place-items-center bg-[#E8E3DA]";
+        const photo = text(specialist.photo).trim();
+        if (photo) {
+          const image = document.createElement("img");
+          image.src = safeUrl(photo, "");
+          image.alt = text(specialist.name);
+          image.className = "h-full w-full object-cover";
+          image.loading = "lazy";
+          if (image.src) portrait.append(image);
+        }
+        if (!portrait.childElementCount) {
+          const placeholder = document.createElement("span");
+          placeholder.className = "serif text-6xl text-[#8A8B7B]";
+          placeholder.textContent = initials(specialist.name);
+          placeholder.setAttribute("aria-label", "Фото специалиста не указано");
+          portrait.append(placeholder);
+        }
+        const details = document.createElement("div");
+        details.className = "p-5";
+        const name = document.createElement("h3");
+        name.className = "text-2xl font-medium";
+        name.textContent = text(specialist.name);
+        const title = document.createElement("p");
+        title.className = "mt-1 text-sm font-medium accent-text";
+        title.textContent = text(specialist.title);
+        const experience = document.createElement("p");
+        experience.className = "mt-3 text-xs text-[#77736D]";
+        experience.textContent = text(specialist.experience);
+        const specialty = document.createElement("p");
+        specialty.className = "mt-2 text-sm leading-6 text-[#66635E]";
+        specialty.textContent = text(specialist.specialty);
+        details.append(name, title, experience, specialty);
+        card.append(portrait, details);
+        specialistList.append(card);
+      });
+
+      const reviewList = document.getElementById("review-list");
+      (Array.isArray(config.reviews) ? config.reviews : []).forEach((review) => {
+        const card = document.createElement("article");
+        card.className = "soft-card flex h-full flex-col rounded-2xl p-5 sm:p-6";
+        const stars = document.createElement("p");
+        stars.className = "text-sm tracking-[.18em] accent-text";
+        stars.textContent = "★★★★★";
+        stars.setAttribute("aria-label", "5 из 5");
+        const quote = document.createElement("p");
+        quote.className = "mt-4 flex-1 text-sm leading-6 text-[#44423E]";
+        quote.textContent = "«" + text(review.text) + "»";
+        const attribution = document.createElement("div");
+        attribution.className = "mt-5 flex items-center justify-between border-t border-[#EAE5DD] pt-4";
+        const author = document.createElement("p");
+        author.className = "text-sm font-semibold";
+        author.textContent = text(review.name);
+        const date = document.createElement("p");
+        date.className = "text-xs text-[#77736D]";
+        date.textContent = text(review.date);
+        attribution.append(author, date);
+        card.append(stars, quote, attribution);
+        reviewList.append(card);
+      });
+
+      const form = document.getElementById("booking-form");
+      const formMessage = document.getElementById("form-message");
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        formMessage.textContent = "Спасибо! Это демо-форма: заявка не отправлена. Позвоните нам, чтобы подтвердить запись: " + text(config.phone) + ".";
+        formMessage.classList.remove("hidden");
+        form.reset();
+      });
+
+      const menuToggle = document.getElementById("menu-toggle");
+      const nav = document.getElementById("main-nav");
+      const closeMenu = () => {
+        nav.classList.add("hidden");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Открыть меню");
+        document.body.classList.remove("menu-open");
+      };
+      menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        nav.classList.toggle("hidden", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Открыть меню" : "Закрыть меню");
+        document.body.classList.toggle("menu-open", !isOpen);
+      });
+      nav.querySelectorAll(".nav-link").forEach((link) => link.addEventListener("click", closeMenu));
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 768) closeMenu();
+      });
+    })();
+  </script>
+</body>
+</html>
